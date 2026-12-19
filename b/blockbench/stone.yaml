@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 fezzyxs
+# SPDX-License-Identifier: MPL-2.0
+
+name        : blockbench
+version     : "5.2.4"
+release     : 1
+homepage    : https://blockbench.net
+upstreams   :
+  - git|https://github.com/JannisX11/blockbench.git : a9603c8f144de07ef2fad03102fe0ef648ff014e
+summary     : Low-poly 3D model editor
+description : |
+  Blockbench is a free, modern model editor for low-poly and boxy models
+  with pixel art textures, aimed at Minecraft and game asset creation.
+license     : GPL-3.0-or-later
+networking  : true
+
+builddeps:
+  - nodejs
+
+setup: |
+  npm install
+
+build: |
+  npm run build-electron
+  npx electron-builder --linux --dir --publish=never
+
+install: |
+  %install_dir %(installroot)%(libdir)/blockbench
+  cp -a dist-electron/linux-unpacked/. %(installroot)%(libdir)/blockbench/
+
+  cat > blockbench <<'EOF'
+  #!/bin/sh
+  exec %(libdir)/blockbench/blockbench "$@"
+  EOF
+  %install_exe blockbench -t %(installroot)%(bindir)
+
+  %install_dir %(installroot)%(datadir)/icons/hicolor/512x512/apps
+  cp icon.png %(installroot)%(datadir)/icons/hicolor/512x512/apps/blockbench.png
+
+  %install_dir %(installroot)%(datadir)/applications
+  cat > blockbench.desktop <<'EOF'
+  [Desktop Entry]
+  Type=Application
+  Name=Blockbench
+  Comment=Low-poly 3D model editor
+  Exec=blockbench
+  Icon=blockbench
+  Terminal=false
+  Categories=Graphics;3DGraphics;
+  StartupWMClass=Blockbench
+  EOF
+  %install_file blockbench.desktop -t %(installroot)%(datadir)/applications

@@ -1,0 +1,41 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"libmodplug": {
+			"depends": [
+				"soname(libc.so.6(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libstdc++.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/lib/libmodplug.so.1",
+				"/usr/lib/libmodplug.so.1.0.0"
+			],
+			"name": "libmodplug",
+			"provides": [
+				"soname(libmodplug.so.1(x86_64))"
+			]
+		},
+		"libmodplug-devel": {
+			"depends": [
+				"libmodplug"
+			],
+			"files": [
+				"/usr/include/libmodplug/it_defs.h",
+				"/usr/include/libmodplug/modplug.h",
+				"/usr/include/libmodplug/sndfile.h",
+				"/usr/include/libmodplug/stdafx.h",
+				"/usr/lib/libmodplug.so",
+				"/usr/lib/pkgconfig/libmodplug.pc"
+			],
+			"name": "libmodplug-devel",
+			"provides": [
+				"pkgconfig(libmodplug)"
+			]
+		}
+	},
+	"source-name": "libmodplug",
+	"source-release": "1",
+	"source-version": "0.8.9.2"
+}

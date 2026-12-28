@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 fezzyxs
+# SPDX-License-Identifier: MPL-2.0
+
+name        : libmodplug
+version     : "0.8.9.2"
+release     : 1
+homepage    : https://github.com/Konstanty/libmodplug
+upstreams   :
+    - https://github.com/Konstanty/libmodplug/archive/refs/tags/v0.8.9.2.tar.gz : d85366ca22cd27861811a2713545ff03d140dca38a111595dfe4bbd00d149d93
+summary     : ModPlug mod file playing library
+description : |
+    libmodplug is a library for decoding and playing module music formats
+    (MOD, S3M, XM, IT, and others), based on the ModPlug engine.
+license     : Public-Domain
+setup       : |
+    %cmake -DBUILD_SHARED_LIBS=ON
+build       : |
+    %cmake_build
+install     : |
+    %cmake_install

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 fezzyxs
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 5669
+  rss: https://github.com/Konstanty/libmodplug/tags.atom
+security:
+  cpe:
+  - vendor: konstanty_bialkowski
+    product: libmodplug

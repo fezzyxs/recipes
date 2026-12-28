@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 fezzyxs
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 12269
+  rss: https://github.com/love2d/love/tags.atom
+security:
+  # No CPE found, last checked 2026-12-27
+  cpe: ~

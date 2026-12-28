@@ -1,0 +1,79 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"love": {
+			"build-depends": [
+				"pkgconfig(freetype2)",
+				"pkgconfig(gl)",
+				"pkgconfig(libmodplug)",
+				"pkgconfig(libmpg123)",
+				"pkgconfig(luajit)",
+				"pkgconfig(openal)",
+				"pkgconfig(sdl2)",
+				"pkgconfig(theoradec)",
+				"pkgconfig(vorbisfile)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(liblove-11.5.so(x86_64))",
+				"soname(libluajit-5.1.so.2(x86_64))"
+			],
+			"files": [
+				"/usr/bin/love",
+				"/usr/share/applications/love.desktop",
+				"/usr/share/icons/hicolor/scalable/mimetypes/application-x-love-game.svg",
+				"/usr/share/man/man1/love.1",
+				"/usr/share/mime/packages/love.xml",
+				"/usr/share/pixmaps/love.svg"
+			],
+			"name": "love",
+			"provides": [
+				"binary(love)"
+			]
+		},
+		"love-libs": {
+			"build-depends": [
+				"pkgconfig(freetype2)",
+				"pkgconfig(gl)",
+				"pkgconfig(libmodplug)",
+				"pkgconfig(libmpg123)",
+				"pkgconfig(luajit)",
+				"pkgconfig(openal)",
+				"pkgconfig(sdl2)",
+				"pkgconfig(theoradec)",
+				"pkgconfig(vorbisfile)",
+				"pkgconfig(zlib)"
+			],
+			"depends": [
+				"soname(libSDL2-2.0.so.0(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libfreetype.so.6(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libluajit-5.1.so.2(x86_64))",
+				"soname(libm.so.6(x86_64))",
+				"soname(libmodplug.so.1(x86_64))",
+				"soname(libmpg123.so.0(x86_64))",
+				"soname(libogg.so.0(x86_64))",
+				"soname(libopenal.so.1(x86_64))",
+				"soname(libstdc++.so.6(x86_64))",
+				"soname(libtheoradec.so.2(x86_64))",
+				"soname(libvorbisfile.so.3(x86_64))",
+				"soname(libz.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/lib/liblove-11.5.so",
+				"/usr/lib/liblove.so"
+			],
+			"name": "love-libs",
+			"provides": [
+				"soname(liblove-11.5.so(x86_64))"
+			]
+		}
+	},
+	"source-name": "love",
+	"source-release": "1",
+	"source-version": "11.5"
+}
